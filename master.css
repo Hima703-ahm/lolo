@@ -1,0 +1,791 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    overflow: hidden;
+
+    font-family: Arial, sans-serif;
+
+    color: #ffffff;
+
+    background: #08080e;
+}
+
+
+/* =================================
+   BACKGROUND
+================================= */
+
+.background {
+    position: fixed;
+
+    inset: 0;
+
+    overflow: hidden;
+
+    z-index: -1;
+
+    background:
+        radial-gradient(
+            circle at 20% 20%,
+            rgba(171, 105, 153, 0.16),
+            transparent 32%
+        ),
+        radial-gradient(
+            circle at 80% 80%,
+            rgba(100, 95, 180, 0.13),
+            transparent 35%
+        ),
+        #08080e;
+}
+
+
+/* Glow */
+
+.glow {
+    position: absolute;
+
+    border-radius: 50%;
+
+    filter: blur(90px);
+
+    opacity: .25;
+}
+
+.glow-1 {
+    width: 250px;
+    height: 250px;
+
+    background: #b46a9d;
+
+    top: -100px;
+    left: -100px;
+}
+
+.glow-2 {
+    width: 280px;
+    height: 280px;
+
+    background: #6560b0;
+
+    bottom: -130px;
+    right: -120px;
+}
+
+
+/* Stars */
+
+.star {
+    position: absolute;
+
+    color: rgba(255,255,255,.6);
+
+    animation: twinkle 3s infinite alternate;
+}
+
+.star-1 {
+    top: 15%;
+    left: 12%;
+}
+
+.star-2 {
+    top: 25%;
+    right: 15%;
+
+    animation-delay: .7s;
+}
+
+.star-3 {
+    bottom: 18%;
+    left: 20%;
+
+    animation-delay: 1.3s;
+}
+
+.star-4 {
+    top: 60%;
+    right: 25%;
+
+    font-size: 30px;
+
+    animation-delay: 1.8s;
+}
+
+.star-5 {
+    top: 35%;
+    left: 50%;
+
+    font-size: 25px;
+
+    animation-delay: 2.2s;
+}
+
+@keyframes twinkle {
+
+    from {
+        opacity: .15;
+        transform: scale(.8);
+    }
+
+    to {
+        opacity: .8;
+        transform: scale(1.2);
+    }
+}
+
+
+/* =================================
+   SCREENS
+================================= */
+
+.screen {
+    position: fixed;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100dvh;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 30px;
+
+    opacity: 0;
+
+    transform: translateX(70px);
+
+    pointer-events: none;
+
+    transition:
+        opacity .7s ease,
+        transform .7s ease;
+}
+
+.screen.active {
+    opacity: 1;
+
+    transform: translateX(0);
+
+    pointer-events: auto;
+}
+
+
+/* =================================
+   CONTENT
+================================= */
+
+.content {
+    width: 100%;
+
+    max-width: 470px;
+}
+
+.center {
+    text-align: center;
+}
+
+
+/* Number */
+
+.number {
+    margin-bottom: 35px;
+
+    color: #676370;
+
+    font-size: 10px;
+
+    letter-spacing: 4px;
+}
+
+
+/* Small heading */
+
+.eyebrow {
+    margin-bottom: 22px;
+
+    color: #888390;
+
+    font-size: 10px;
+
+    letter-spacing: 4px;
+
+    line-height: 1.6;
+}
+
+
+/* Main heading */
+
+h1 {
+    margin-bottom: 30px;
+
+    font-family: Georgia, serif;
+
+    font-size: clamp(48px, 11vw, 75px);
+
+    font-weight: normal;
+
+    line-height: 1.03;
+
+    letter-spacing: -2px;
+}
+
+h1 span {
+    color: #e4a4c4;
+
+    font-style: italic;
+}
+
+p span {
+    color: #e4a4c4;
+
+    font-style: italic;
+}
+
+/* Description */
+
+.description {
+    max-width: 400px;
+
+    margin-bottom: 15px;
+
+    color: #96929d;
+
+    font-size: 15px;
+
+    line-height: 1.9;
+}
+
+
+/* =================================
+   BUTTON
+================================= */
+
+.next-btn {
+    margin-top: 25px;
+
+    padding: 14px 22px;
+
+    border: 1px solid rgba(255,255,255,.15);
+
+    border-radius: 100px;
+
+    background: rgba(255,255,255,.04);
+
+    color: #ffffff;
+
+    font-size: 14px;
+
+    cursor: pointer;
+
+    transition: .3s;
+}
+
+.next-btn span {
+    margin-left: 10px;
+
+    color: #e4a4c4;
+
+    font-size: 18px;
+}
+
+.next-btn:hover {
+    background: rgba(255,255,255,.10);
+
+    transform: translateX(5px);
+}
+
+.next-btn:active {
+    transform: scale(.95);
+}
+
+
+/* =================================
+   SCREEN 3
+================================= */
+
+.heart-icon {
+    margin-bottom: 25px;
+
+    color: #e4a4c4;
+
+    font-size: 85px;
+
+    line-height: 1;
+
+    animation: heartbeat 1.5s infinite;
+}
+
+.special-text {
+    margin-top: 25px;
+
+    padding: 14px 18px;
+
+    border-left: 2px solid #e4a4c4;
+
+    background: rgba(228,164,196,.04);
+
+    color: #d1ccd5;
+
+    font-family: Georgia, serif;
+
+    font-size: 17px;
+
+    font-style: italic;
+
+    line-height: 1.7;
+}
+
+
+/* =================================
+   KISS SCREEN
+================================= */
+
+.kiss-screen {
+    text-align: center;
+}
+
+.big-heart {
+    margin-bottom: 20px;
+
+    color: #e4a4c4;
+
+    font-size: 100px;
+
+    line-height: 1;
+
+    animation: heartbeat 1.4s infinite;
+}
+
+.kiss-title {
+    font-size: clamp(42px, 10vw, 65px);
+
+    line-height: 1.15;
+
+    animation: kissAppear 1s ease forwards;
+}
+
+.final-btn {
+    margin-top: 35px;
+}
+
+
+/* =================================
+   FINAL LOVE SCREEN
+================================= */
+
+.love-screen {
+    position: fixed;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100dvh;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 25px;
+
+    text-align: center;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #40273c 0%,
+            #17121c 40%,
+            #08080e 75%
+        );
+
+    opacity: 0;
+
+    transform: scale(.7);
+
+    pointer-events: none;
+
+    transition:
+        opacity 1.2s ease,
+        transform 1.2s cubic-bezier(.16,.7,.25,1.2);
+}
+
+.love-screen.show {
+    opacity: 1;
+
+    transform: scale(1);
+
+    pointer-events: auto;
+}
+
+.love-content {
+    width: 100%;
+
+    max-width: 500px;
+}
+
+
+/* Sparkle */
+
+.love-sparkle {
+    margin-bottom: 20px;
+
+    color: #e4a4c4;
+
+    font-size: 30px;
+
+    animation: sparkle 1.5s infinite alternate;
+}
+
+
+/* Small title */
+
+.love-eyebrow {
+    margin-bottom: 20px;
+
+    color: #817b87;
+
+    font-size: 10px;
+
+    letter-spacing: 5px;
+}
+
+
+/* Heart */
+
+.love-heart {
+    margin-bottom: 15px;
+
+    color: #e4a4c4;
+
+    font-size: 60px;
+
+    animation:
+        finalHeart 1.5s ease-in-out infinite;
+}
+
+
+/* Arabic */
+
+.love-content h2 {
+    direction: rtl;
+
+    color: #ffffff;
+
+    font-family: Georgia, serif;
+
+    font-size: clamp(55px, 15vw, 90px);
+
+    font-weight: normal;
+
+    line-height: 1.25;
+
+    opacity: 0;
+
+    transform: translateY(40px) scale(.8);
+
+    animation:
+        loveText 1.5s
+        cubic-bezier(.16,.7,.25,1.2)
+        .3s forwards;
+}
+
+.love-content h2 span {
+    display: block;
+
+    color: #e4a4c4;
+
+    font-size: .65em;
+
+    font-style: italic;
+}
+
+
+/* Line */
+
+.love-line {
+    width: 0;
+
+    height: 1px;
+
+    margin: 30px auto;
+
+    background: #e4a4c4;
+
+    opacity: .6;
+
+    animation:
+        lineGrow 1s ease 1.4s forwards;
+}
+
+
+/* Bottom heart */
+
+.love-symbol {
+    color: #e4a4c4;
+
+    font-size: 25px;
+
+    opacity: 0;
+
+    animation:
+        fadeIn 1s ease 1.8s forwards;
+}
+
+
+/* =================================
+   ANIMATIONS
+================================= */
+
+@keyframes heartbeat {
+
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+@keyframes sparkle {
+
+    from {
+        transform: rotate(-8deg) scale(.9);
+
+        opacity: .3;
+    }
+
+    to {
+        transform: rotate(8deg) scale(1.1);
+
+        opacity: 1;
+    }
+}
+
+@keyframes kissAppear {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(35px)
+            scale(.8);
+
+        filter: blur(8px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+
+        filter: blur(0);
+    }
+}
+
+@keyframes finalHeart {
+
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.12);
+    }
+}
+
+@keyframes loveText {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(40px)
+            scale(.8);
+
+        filter: blur(10px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+
+        filter: blur(0);
+    }
+}
+
+@keyframes lineGrow {
+
+    from {
+        width: 0;
+    }
+
+    to {
+        width: 90px;
+    }
+}
+
+@keyframes fadeIn {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+/* =================================
+   RESPONSIVE — iPhone 13
+================================= */
+
+@media (max-width: 430px) {
+
+    .screen {
+        padding:
+            25px 22px;
+    }
+
+    .content {
+        max-width: 100%;
+    }
+
+    .number {
+        margin-bottom: 25px;
+    }
+
+    .eyebrow {
+        margin-bottom: 18px;
+
+        font-size: 9px;
+
+        letter-spacing: 3px;
+    }
+
+    h1 {
+        font-size: 48px;
+
+        letter-spacing: -1.5px;
+
+        margin-bottom: 25px;
+    }
+
+    .description {
+        font-size: 14px;
+
+        line-height: 1.8;
+    }
+
+    .next-btn {
+        margin-top: 20px;
+
+        padding: 13px 20px;
+    }
+
+    .heart-icon {
+        font-size: 70px;
+    }
+
+    .big-heart {
+        font-size: 80px;
+    }
+
+    .kiss-title {
+        font-size: 43px;
+    }
+
+    .love-heart {
+        font-size: 50px;
+    }
+
+    .love-content h2 {
+        font-size: 58px;
+    }
+
+    .love-eyebrow {
+        letter-spacing: 3px;
+    }
+}
+
+
+/* Small phones */
+
+@media (max-width: 360px) {
+
+    .screen {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 42px;
+    }
+
+    .description {
+        font-size: 13px;
+    }
+
+    .kiss-title {
+        font-size: 38px;
+    }
+
+    .love-content h2 {
+        font-size: 50px;
+    }
+}
+
+
+/* Landscape phones */
+
+@media (max-height: 600px) {
+
+    .screen {
+        align-items: center;
+
+        padding-top: 15px;
+        padding-bottom: 15px;
+    }
+
+    .number {
+        margin-bottom: 15px;
+    }
+
+    h1 {
+        font-size: 40px;
+
+        margin-bottom: 15px;
+    }
+
+    .description {
+        line-height: 1.5;
+    }
+
+    .next-btn {
+        margin-top: 10px;
+    }
+
+    .heart-icon,
+    .big-heart {
+        font-size: 55px;
+
+        margin-bottom: 10px;
+    }
+}
